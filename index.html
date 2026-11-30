@@ -333,9 +333,9 @@ footer{background:var(--teal-900);color:#b9c8c4;padding:60px 0 24px;font-size:15
 <!-- HERO -->
 <section class="hero" style="padding:0">
   <div class="hero-vids" id="heroVids">
-    <video src="assets/video3.mp4" autoplay muted loop playsinline preload="auto"></video>
-    <video src="assets/video1.mp4" autoplay muted loop playsinline preload="auto"></video>
-    <video src="assets/video4.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <video data-src="assets/video3.mp4" poster="assets/poster3.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="assets/video1.mp4" poster="assets/poster1.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="assets/video4.mp4" poster="assets/poster4.jpg" muted loop playsinline preload="none"></video>
   </div>
   <canvas id="sparkles"></canvas>
   <div class="wrap">
@@ -369,27 +369,27 @@ footer{background:var(--teal-900);color:#b9c8c4;padding:60px 0 24px;font-size:15
     <div class="head rv"><span class="eyebrow">شوفيها تتحرك</span><h2>فيديوهات أبو القاسم</h2><div class="divider">✦</div></div>
     <div class="reels">
       <div class="reel-card rv" style="transition-delay:0.00s" data-video="assets/video1.mp4" data-title="خواتم من المحل">
-        <div class="reel"><video src="assets/video1.mp4" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video></div>
+        <div class="reel"><video src="assets/video1.mp4" poster="assets/poster1.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="meta"><h3>خواتم من المحل</h3><p>تشكيلة خواتم على الفترينة</p></div>
       </div>
       <div class="reel-card rv" style="transition-delay:0.08s" data-video="assets/video2.mp4" data-title="خاتم بالتفصيل">
-        <div class="reel"><video src="assets/video2.mp4" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video></div>
+        <div class="reel"><video src="assets/video2.mp4" poster="assets/poster2.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="meta"><h3>خاتم بالتفصيل</h3><p>شوفي اللمعة من قريب</p></div>
       </div>
       <div class="reel-card rv" style="transition-delay:0.16s" data-video="assets/video3.mp4" data-title="طقم في علبته">
-        <div class="reel"><video src="assets/video3.mp4" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video></div>
+        <div class="reel"><video src="assets/video3.mp4" poster="assets/poster3.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="meta"><h3>طقم في علبته</h3><p>طقم كامل جاهز للهدية</p></div>
       </div>
       <div class="reel-card rv" style="transition-delay:0.24s" data-video="assets/video4.mp4" data-title="طقم كامل">
-        <div class="reel"><video src="assets/video4.mp4" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video></div>
+        <div class="reel"><video src="assets/video4.mp4" poster="assets/poster4.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="meta"><h3>طقم كامل</h3><p>عقد وحلق وخواتم</p></div>
       </div>
       <div class="reel-card rv" style="transition-delay:0.32s" data-video="assets/video5.mp4" data-title="أساور">
-        <div class="reel"><video src="assets/video5.mp4" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover"></video></div>
+        <div class="reel"><video src="assets/video5.mp4" poster="assets/poster5.jpg" muted loop playsinline preload="none" style="width:100%;height:100%;object-fit:cover"></video></div>
         <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <div class="meta"><h3>أساور</h3><p>أساور ذهب من تشكيلتنا</p></div>
       </div>
@@ -558,7 +558,7 @@ function makeReel(el,list,dur,{bars=true}={}){
 }
 /* hero videos (silent): one on phones, three side by side on computers */
 const hvs=$('#heroVids');
-if(matchMedia('(max-width:820px)').matches){const vs=$$('video',hvs);vs.forEach((v,i)=>{if(i!==1)v.remove()})}
+{const vs=$$('video',hvs),phone=matchMedia('(max-width:820px)').matches;vs.forEach((v,i)=>{if(phone&&i!==1){hvs.removeChild(v);return}v.src=v.dataset.src;v.preload='auto'})}
 new IntersectionObserver(([e])=>$$('video',hvs).forEach(v=>e.isIntersecting?v.play().catch(()=>{}):v.pause())).observe(hvs);
 
 /* "ask about it": choose WhatsApp, Messenger or Instagram */
@@ -584,7 +584,7 @@ const reelApis=$$('.reel-card').map(card=>{
   if(card.dataset.video){
     const v=$('video',card);
     const api={play(){v.play().catch(()=>{})},pause(){v.pause()}};
-    card.addEventListener('click',()=>openVideo(card.dataset.video,card.dataset.title));
+    card.addEventListener('click',()=>openVideo(card));
     return {card,api};
   }
   const r=$('.reel',card); const list=card.dataset.imgs.split(',');
@@ -600,9 +600,10 @@ reelApis.forEach(o=>rio.observe(o.card));
 /* lightbox */
 const lb=$('#lb'),stage=$('#stage');let storyApi=null;
 function openImg(n,t){lb.classList.remove('story');stage.innerHTML=`<img src="${img(n)}" alt="${t}">`;$('#cap').textContent=t;lb.classList.add('open')}
-function openVideo(src,t){lb.classList.add('story');storyApi=null;stage.innerHTML=`<video src="${src}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;background:#000"></video>`;$('#cap').textContent=t;lb.classList.add('open')}
+let lbHome=null;
+function openVideo(card){lb.classList.add('story');storyApi=null;const v=$('video',card);lbHome=v.parentElement;stage.innerHTML='';stage.appendChild(v);v.play().catch(()=>{});$('#cap').textContent=card.dataset.title;lb.classList.add('open')}
 function openStory(list,t){lb.classList.add('story');stage.innerHTML='<div class="reel"></div>';storyApi=makeReel($('.reel',stage),list,4);storyApi.play();$('#cap').textContent=t+' — اضغط يمين/يسار للتنقل';lb.classList.add('open')}
-function closeLb(){lb.classList.remove('open');storyApi&&storyApi.stop();storyApi=null;const v=$('video',stage);if(v)v.pause()}
+function closeLb(){lb.classList.remove('open');storyApi&&storyApi.stop();storyApi=null;const v=$('video',stage);if(v&&lbHome){lbHome.appendChild(v);lbHome=null}else if(v)v.pause()}
 $('#grid').addEventListener('click',e=>{const p=e.target.closest('.ph');if(p)openImg(p.dataset.n,p.dataset.t)});
 $('#lbx').onclick=closeLb; lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 stage.addEventListener('click',e=>{if(!storyApi)return;const r=stage.getBoundingClientRect();(e.clientX-r.left<r.width/2)?storyApi.next():storyApi.prev()});
