@@ -1,0 +1,265 @@
+{
+ "contact": {
+  "whatsapp": "218946009000",
+  "instagram": "https://www.instagram.com/abualqasim_gold/",
+  "instagramDM": "https://ig.me/m/abualqasim_gold",
+  "facebook": "https://www.facebook.com/profile.php?id=61587569763256",
+  "messenger": "https://m.me/61587569763256",
+  "tiktok": "https://www.tiktok.com/@abdoabufanas",
+  "snapchat": "https://snapchat.com/t/7T8g2UjL"
+ },
+ "collections": [
+  {
+   "cat": "set",
+   "image": "assets/thumbs/19.jpg"
+  },
+  {
+   "cat": "ring",
+   "image": "assets/thumbs/16.jpg"
+  },
+  {
+   "cat": "bracelet",
+   "image": "assets/thumbs/12.jpg"
+  },
+  {
+   "cat": "ear",
+   "image": "assets/thumbs/6.jpg"
+  }
+ ],
+ "products": [
+  {
+   "id": "p26",
+   "title": "خاتم زهرة كبيرة بفصوص وردية",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/26.jpg",
+   "thumb": "assets/thumbs/26.jpg"
+  },
+  {
+   "id": "p4",
+   "title": "طقم ذهب بزهور ملونة",
+   "cat": "set",
+   "price": "",
+   "image": "assets/4.jpg",
+   "thumb": "assets/thumbs/4.jpg"
+  },
+  {
+   "id": "p25",
+   "title": "طقم زهرة ذهب",
+   "cat": "set",
+   "price": "",
+   "image": "assets/25.jpg",
+   "thumb": "assets/thumbs/25.jpg"
+  },
+  {
+   "id": "p12",
+   "title": "غويشة وخاتم وردة",
+   "cat": "bracelet",
+   "price": "",
+   "image": "assets/12.jpg",
+   "thumb": "assets/thumbs/12.jpg"
+  },
+  {
+   "id": "p22",
+   "title": "خواتم على شكل وردة",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/22.jpg",
+   "thumb": "assets/thumbs/22.jpg"
+  },
+  {
+   "id": "p19",
+   "title": "طقم زهور بثلاث ألوان ذهب",
+   "cat": "set",
+   "price": "",
+   "image": "assets/19.jpg",
+   "thumb": "assets/thumbs/19.jpg"
+  },
+  {
+   "id": "p23",
+   "title": "خاتم وردة بفص بنفسجي",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/23.jpg",
+   "thumb": "assets/thumbs/23.jpg"
+  },
+  {
+   "id": "p6",
+   "title": "حلق وردة بفصوص زرقاء",
+   "cat": "ear",
+   "price": "",
+   "image": "assets/6.jpg",
+   "thumb": "assets/thumbs/6.jpg"
+  },
+  {
+   "id": "p21",
+   "title": "خاتم بفص بيضاوي ودبلتين",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/21.jpg",
+   "thumb": "assets/thumbs/21.jpg"
+  },
+  {
+   "id": "p11",
+   "title": "كف ذهب بزهرة بنفسجية",
+   "cat": "hand",
+   "price": "",
+   "image": "assets/11.jpg",
+   "thumb": "assets/thumbs/11.jpg"
+  },
+  {
+   "id": "p8",
+   "title": "ساعة ذهبية ملفوفة GENEVE",
+   "cat": "watch",
+   "price": "",
+   "image": "assets/8.jpg",
+   "thumb": "assets/thumbs/8.jpg"
+  },
+  {
+   "id": "p24",
+   "title": "خاتمين وردة بفصوص ملونة",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/24.jpg",
+   "thumb": "assets/thumbs/24.jpg"
+  },
+  {
+   "id": "p5",
+   "title": "طقم زهور بفصوص زرقاء",
+   "cat": "set",
+   "price": "",
+   "image": "assets/5.jpg",
+   "thumb": "assets/thumbs/5.jpg"
+  },
+  {
+   "id": "p7",
+   "title": "غويشة وخاتم بفصوص ملونة",
+   "cat": "bracelet",
+   "price": "",
+   "image": "assets/7.jpg",
+   "thumb": "assets/thumbs/7.jpg"
+  },
+  {
+   "id": "p27",
+   "title": "خاتم دائري بفصوص وردية",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/27.jpg",
+   "thumb": "assets/thumbs/27.jpg"
+  },
+  {
+   "id": "p13",
+   "title": "كف ذهب بزهرة وردية",
+   "cat": "hand",
+   "price": "",
+   "image": "assets/13.jpg",
+   "thumb": "assets/thumbs/13.jpg"
+  },
+  {
+   "id": "p10",
+   "title": "طقم شبك ذهب",
+   "cat": "set",
+   "price": "",
+   "image": "assets/10.jpg",
+   "thumb": "assets/thumbs/10.jpg"
+  },
+  {
+   "id": "p14",
+   "title": "خاتم وردة بفصوص ملونة",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/14.jpg",
+   "thumb": "assets/thumbs/14.jpg"
+  },
+  {
+   "id": "p18",
+   "title": "غويشة وخاتم كرات",
+   "cat": "bracelet",
+   "price": "",
+   "image": "assets/18.jpg",
+   "thumb": "assets/thumbs/18.jpg"
+  },
+  {
+   "id": "p17",
+   "title": "خاتم ودبلة",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/17.jpg",
+   "thumb": "assets/thumbs/17.jpg"
+  },
+  {
+   "id": "p20",
+   "title": "أساور كوبية بثلاث ألوان",
+   "cat": "bracelet",
+   "price": "",
+   "image": "assets/20.jpg",
+   "thumb": "assets/thumbs/20.jpg"
+  },
+  {
+   "id": "p15",
+   "title": "خاتمين وردة",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/15.jpg",
+   "thumb": "assets/thumbs/15.jpg"
+  },
+  {
+   "id": "p16",
+   "title": "خاتم وردة بفصوص وردية",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/16.jpg",
+   "thumb": "assets/thumbs/16.jpg"
+  },
+  {
+   "id": "p9",
+   "title": "خاتم قبة ذهب",
+   "cat": "ring",
+   "price": "",
+   "image": "assets/9.jpg",
+   "thumb": "assets/thumbs/9.jpg"
+  }
+ ],
+ "videos": [
+  {
+   "id": "v1",
+   "title": "خواتم من المحل",
+   "desc": "تشكيلة خواتم على الفترينة",
+   "src": "assets/video1.mp4",
+   "poster": "assets/poster1.jpg",
+   "hero": true
+  },
+  {
+   "id": "v2",
+   "title": "خاتم بالتفصيل",
+   "desc": "شوفي اللمعة من قريب",
+   "src": "assets/video2.mp4",
+   "poster": "assets/poster2.jpg",
+   "hero": false
+  },
+  {
+   "id": "v3",
+   "title": "طقم في علبته",
+   "desc": "طقم كامل جاهز للهدية",
+   "src": "assets/video3.mp4",
+   "poster": "assets/poster3.jpg",
+   "hero": true
+  },
+  {
+   "id": "v4",
+   "title": "طقم كامل",
+   "desc": "عقد وحلق وخواتم",
+   "src": "assets/video4.mp4",
+   "poster": "assets/poster4.jpg",
+   "hero": true
+  },
+  {
+   "id": "v5",
+   "title": "أساور",
+   "desc": "أساور ذهب من تشكيلتنا",
+   "src": "assets/video5.mp4",
+   "poster": "assets/poster5.jpg",
+   "hero": false
+  }
+ ]
+}

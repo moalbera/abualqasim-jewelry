@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم — أبو القاسم للمجوهرات</title>
+<link rel="icon" href="assets/logo-crown.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal-900:#04201e;--teal-800:#06302d;--teal-600:#0e6b63;--gold:#d9a441;--gold-2:#f1cf7a;--gold-3:#b07d24;--cream:#faf5ec;--cream-2:#f1e8d8;--ink:#1c2826;--muted:#6b736f;--red:#b3261e;--green:#1f7a4d}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;padding-bottom:110px}
+button,input,select,textarea{font:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1100px,100% - 24px);margin-inline:auto}
+header{background:var(--teal-800);color:#fff;position:sticky;top:0;z-index:20}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+header img{height:44px}
+header h1{font-size:17px;font-weight:600;color:var(--gold-2);flex:1}
+header a,header button{color:#cfdcd9;font-size:14px;background:none;border:0;cursor:pointer;text-decoration:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:64px;background:var(--cream);z-index:15;border-bottom:1px solid var(--cream-2)}
+.tabs button{flex:none;padding:8px 18px;border-radius:999px;border:1px solid rgba(217,164,65,.4);background:#fff;color:var(--teal-800);cursor:pointer;font-weight:500}
+.tabs button.on{background:var(--teal-800);color:var(--gold-2);border-color:var(--teal-800)}
+.panel{display:none;padding:18px 0}
+.panel.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar h2{font-size:22px;color:var(--teal-800);flex:1;min-width:160px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:15px;background:linear-gradient(135deg,var(--gold-2),var(--gold) 50%,var(--gold-3));color:var(--teal-900)}
+.btn.line{background:#fff;border:1px solid var(--gold);color:var(--gold-3);font-weight:500}
+.btn.sm{padding:6px 14px;font-size:13px}
+.btn.del{background:#fff;border:1px solid #e3b5b1;color:var(--red);font-weight:500}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{background:#fff;border:1px dashed rgba(217,164,65,.6);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:14px;margin-bottom:16px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.item{background:#fff;border:1px solid var(--cream-2);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.item.new{outline:2px solid var(--gold)}
+.item .ph{position:relative;aspect-ratio:1;background:#111}
+.item .ph img,.item .ph video{width:100%;height:100%;object-fit:cover}
+.item.vid .ph{aspect-ratio:9/12}
+.item .ph .chg{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(6,48,45,.88);color:var(--gold-2);border:0;border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.item .ph .num{position:absolute;top:8px;inset-inline-start:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;padding:0 10px;font-size:12px}
+.item .f{padding:12px;display:grid;gap:8px}
+label{font-size:13px;color:var(--muted);display:grid;gap:3px}
+input[type=text],input[type=tel],input[type=url],select,textarea{width:100%;border:1px solid #ddd3c1;border-radius:10px;padding:8px 10px;background:#fffdf9;color:var(--ink);font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.check input{width:18px;height:18px;accent-color:var(--teal-600)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}
+.acts .sp{flex:1}
+.mv{width:34px;height:34px;border-radius:50%;border:1px solid #ddd3c1;background:#fff;cursor:pointer;color:var(--teal-800)}
+.form{background:#fff;border:1px solid var(--cream-2);border-radius:16px;padding:18px;display:grid;gap:14px;max-width:640px}
+.pub{position:fixed;bottom:0;inset-inline:0;background:var(--teal-900);color:#fff;z-index:30;transform:translateY(110%);transition:transform .35s}
+.pub.show{transform:none}
+.pub .wrap{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.pub p{flex:1;font-size:15px;color:var(--gold-2);min-width:180px}
+.toast{position:fixed;top:76px;left:50%;translate:-50% 0;background:var(--teal-800);color:#fff;padding:12px 20px;border-radius:14px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1}
+.toast.err{background:var(--red)}
+.toast.ok{background:var(--green)}
+#login{min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,var(--teal-600),var(--teal-900) 70%)}
+#login .box{background:var(--cream);border-radius:24px;padding:28px 22px;width:min(520px,100%);display:grid;gap:14px}
+#login img{height:90px;margin:auto}
+#login h2{text-align:center;color:var(--teal-800)}
+#login ol{padding-inline-start:20px;font-size:14px;color:var(--muted);display:grid;gap:4px}
+#login a{color:var(--teal-600)}
+.overlay{position:fixed;inset:0;background:rgba(2,16,15,.7);z-index:60;display:none;place-items:center;color:#fff;font-size:18px;text-align:center;padding:20px}
+.overlay.show{display:grid}
+.spin{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{color:var(--muted);text-align:center;padding:30px}
+@media(max-width:600px){.list{grid-template-columns:1fr 1fr;gap:10px}.item .f{padding:8px}.acts{padding:0 8px 8px}.btn{padding:9px 16px}.bar h2{font-size:19px}}
+@media(max-width:380px){.list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" hidden>
+  <div class="box">
+    <img src="assets/logo-full.png" alt="">
+    <h2>لوحة التحكم</h2>
+    <p style="font-size:14px;color:var(--muted)">باش تقدر تعدل الموقع، تحتاج "مفتاح" من GitHub. تديره مرة وحدة بس، والمتصفح يتذكره.</p>
+    <ol>
+      <li>افتح الرابط هذا: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إنشاء مفتاح جديد</a> (لازم تكون داخل بحساب moalbera).</li>
+      <li>في <b>Token name</b> اكتب: لوحة الموقع. وفي <b>Expiration</b> اختار المدة اللي تبيها (مثلاً سنة).</li>
+      <li>في <b>Repository access</b> اختار <b>Only select repositories</b> وبعدين اختار <b>abualqasim-jewelry</b>.</li>
+      <li>في <b>Permissions</b> ← <b>Repository permissions</b> ← <b>Contents</b> اختار <b>Read and write</b>.</li>
+      <li>اضغط <b>Generate token</b> تحت، وانسخ المفتاح اللي يبدا بـ <code>github_pat_</code> وحطه هني.</li>
+    </ol>
+    <label>المفتاح<input type="text" id="tok" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
+    <button class="btn" id="loginBtn" style="justify-content:center">دخول</button>
+    <p style="font-size:12px;color:var(--muted)">المفتاح يتخزن في المتصفح هذا بس. ما تعطيهوش لحد.</p>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+<header><div class="wrap"><img src="assets/logo-crown.png" alt=""><h1>لوحة تحكم أبو القاسم</h1><a href="./" target="_blank">فتح الموقع ↗</a><button id="logout">خروج</button></div></header>
+<div class="wrap">
+  <nav class="tabs" id="tabs">
+    <button data-t="products" class="on">القطع والأسعار</button>
+    <button data-t="videos">الفيديوهات</button>
+    <button data-t="cols">صور التشكيلات</button>
+    <button data-t="contact">أرقام وروابط التواصل</button>
+  </nav>
+
+  <section class="panel on" id="p-products">
+    <div class="bar"><h2>القطع (<span id="pCount">0</span>)</h2>
+      <select id="pFilter" style="width:auto"><option value="all">كل الأنواع</option></select>
+      <button class="btn" id="addProduct">+ إضافة قطعة</button>
+    </div>
+    <div class="hint">السعر: اكتب رقم بس (مثلاً <b>1250</b>) ويطلع في الموقع <b>1250 د.ل</b>. لو خليته فاضي يطلع «السعر عند الاستفسار». تقدر تكتب كلام زي «يبدا من 900 د.ل».</div>
+    <div class="list" id="pList"></div>
+  </section>
+
+  <section class="panel" id="p-videos">
+    <div class="bar"><h2>الفيديوهات (<span id="vCount">0</span>)</h2><button class="btn" id="addVideo">+ إضافة فيديو</button></div>
+    <div class="hint">الأفضل فيديو <b>طولي</b> (زي الريلز) و<b>قصير</b> (أقل من 30 ثانية) وحجمه أقل من 10 ميغا، باش يفتح بسرعة على النقال. علّم «يطلع فوق في الواجهة» على الفيديوهات اللي تبيها في أول الصفحة (على النقال يطلع أول واحد بس).</div>
+    <div class="list" id="vList"></div>
+  </section>
+
+  <section class="panel" id="p-cols">
+    <div class="bar"><h2>صور التشكيلات</h2></div>
+    <div class="hint">هذوم الأربع صور الكبار اللي في قسم «تشكيلاتنا». تقدر تغير الصورة أو النوع.</div>
+    <div class="list" id="cList"></div>
+  </section>
+
+  <section class="panel" id="p-contact">
+    <div class="bar"><h2>أرقام وروابط التواصل</h2></div>
+    <div class="form" id="cForm"></div>
+  </section>
+</div>
+
+<div class="pub" id="pub"><div class="wrap"><p id="pubMsg">عندك تعديلات ما تنشرتش بعد</p><button class="btn line" id="discard">إلغاء التعديلات</button><button class="btn" id="publish">نشر التعديلات ✓</button></div></div>
+</div>
+
+<input type="file" id="fileImg" accept="image/*" hidden>
+<input type="file" id="fileVid" accept="video/mp4,video/quicktime,video/*" hidden>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="busy"><div><div class="spin"></div><div id="busyMsg">لحظة...</div></div></div>
+
+<script>
+const REPO={owner:'moalbera',repo:'abualqasim-jewelry',branch:'main'};
+const API='https://api.github.com';
+const CATS={set:'أطقم',ring:'خواتم',bracelet:'أساور',ear:'أقراط',hand:'كفوف',watch:'ساعات'};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token=localStorage.getItem('aq_token')||'';
+let DATA=null, ORIGINAL='', pending={}, dirty=false, newIds=new Set();
+
+/* ---------- helpers ---------- */
+function toast(msg,type=''){const t=$('#toast');t.textContent=msg;t.className='toast show '+type;clearTimeout(t._h);t._h=setTimeout(()=>t.className='toast',type==='err'?6000:3200)}
+function busy(msg){$('#busyMsg').textContent=msg;$('#busy').classList.add('show')}
+function idle(){$('#busy').classList.remove('show')}
+function setDirty(v=true){dirty=v;$('#pub').classList.toggle('show',v)}
+const src=p=>pending[p]?.url||p;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function gh(path,opt={}){
+  const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const t=await r.text().catch(()=>'');const e=new Error(r.status+' '+t.slice(0,200));e.status=r.status;throw e}
+  return r.status===204?null:r.json();
+}
+const b64FromBuf=buf=>{const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const textFromB64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+function pickFile(input){return new Promise(res=>{input.value='';input.onchange=()=>res(input.files[0]||null);input.click()})}
+function loadImg(file){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=URL.createObjectURL(file)})}
+function toJpeg(img,max,q){const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',q))}
+function addPending(path,blob){pending[path]={blob,url:URL.createObjectURL(blob)}}
+/* a photo becomes two light files: the big one (1400px) and a small one for the grid (640px) */
+async function preparePhoto(file,base){
+  const img=await loadImg(file);
+  const full=await toJpeg(img,1400,.82), thumb=await toJpeg(img,640,.78);
+  const id=uid(), image=`${base}/${id}.jpg`, th=`${base}/thumbs/${id}.jpg`;
+  addPending(image,full);addPending(th,thumb);
+  return {image,thumb:th};
+}
+/* a poster (the still picture shown before the video plays) taken from the video itself */
+function videoPoster(file){return new Promise(res=>{
+  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(file);
+  let done=false;const fin=b=>{if(!done){done=true;res(b)}};
+  setTimeout(()=>fin(null),12000);
+  v.onloadeddata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/2)};
+  v.onseeked=()=>{const s=Math.min(1,480/v.videoWidth);const c=document.createElement('canvas');c.width=Math.round(v.videoWidth*s)||480;c.height=Math.round(v.videoHeight*s)||854;c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>fin(b),'image/jpeg',.74)};
+  v.onerror=()=>fin(null);
+})}
+
+/* ---------- login ---------- */
+function showLogin(){$('#login').hidden=false;$('#app').hidden=true}
+$('#loginBtn').onclick=async()=>{
+  const t=$('#tok').value.trim();if(!t)return toast('حط المفتاح الأول','err');
+  token=t;
+  try{await loadData();localStorage.setItem('aq_token',t);$('#login').hidden=true;$('#app').hidden=false}
+  catch(e){token='';toast(e.status===401?'المفتاح غلط أو منتهي، جرّب تديره من جديد':e.status===404?'المفتاح ما عندهش صلاحية على مستودع abualqasim-jewelry':'ما قدرتش نتصل، تأكد من النت ('+e.message+')','err')}
+};
+$('#logout').onclick=()=>{if(dirty&&!confirm('عندك تعديلات ما تنشرتش، متأكد تبي تطلع؟'))return;localStorage.removeItem('aq_token');token='';location.reload()};
+
+async function loadData(){
+  busy('نحمّل في بيانات الموقع...');
+  try{
+    const f=await gh(`/repos/${REPO.owner}/${REPO.repo}/contents/data.json?ref=${REPO.branch}&t=${Date.now()}`);
+    ORIGINAL=textFromB64(f.content);DATA=JSON.parse(ORIGINAL);
+    DATA.contact??={};DATA.products??=[];DATA.videos??=[];DATA.collections??=[];
+    pending={};newIds.clear();setDirty(false);renderAll();
+  }finally{idle()}
+}
+
+/* ---------- tabs ---------- */
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));scrollTo({top:0})};
+
+function renderAll(){renderProducts();renderVideos();renderCols();renderContact()}
+const catOptions=sel=>Object.entries(CATS).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v}</option>`).join('');
+$('#pFilter').innerHTML+=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#pFilter').onchange=renderProducts;
+
+/* ---------- products ---------- */
+function renderProducts(){
+  const f=$('#pFilter').value, P=DATA.products;
+  $('#pCount').textContent=P.length;
+  const rows=P.map((p,i)=>({p,i})).filter(({p})=>f==='all'||p.cat===f);
+  $('#pList').innerHTML=rows.length?rows.map(({p,i})=>`
+  <div class="item${newIds.has(p.id)?' new':''}" data-i="${i}">
+    <div class="ph"><img src="${esc(src(p.thumb||p.image))}" alt="" loading="lazy"><span class="num">${i+1}</span><button class="chg" data-a="img">تغيير الصورة</button></div>
+    <div class="f">
+      <label>اسم القطعة<input type="text" data-k="title" value="${esc(p.title)}" placeholder="مثلاً: طقم زهور ذهب"></label>
+      <label>النوع<select data-k="cat">${catOptions(p.cat)}</select></label>
+      <label>السعر<input type="text" inputmode="decimal" data-k="price" value="${esc(p.price)}" placeholder="فاضي = عند الاستفسار"></label>
+    </div>
+    <div class="acts"><button class="mv" data-a="up" title="قدّم">↑</button><button class="mv" data-a="down" title="أخّر">↓</button><span class="sp"></span><button class="btn sm del" data-a="del">حذف</button></div>
+  </div>`).join(''):'<p class="empty">ما فيش قطع في النوع هذا.</p>';
+}
+$('#pList').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const i=+e.target.closest('.item').dataset.i;DATA.products[i][k]=e.target.value;setDirty();if(k==='cat'&&$('#pFilter').value!=='all')renderProducts()});
+$('#pList').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const i=+b.closest('.item').dataset.i,P=DATA.products,a=b.dataset.a;
+  if(a==='del'){if(!confirm(`نحذف «${P[i].title||'القطعة'}» من الموقع؟`))return;P.splice(i,1)}
+  else if(a==='up'&&i>0)[P[i-1],P[i]]=[P[i],P[i-1]];
+  else if(a==='down'&&i<P.length-1)[P[i+1],P[i]]=[P[i],P[i+1]];
+  else if(a==='img'){const f=await pickFile($('#fileImg'));if(!f)return;busy('نجهز في الصورة...');try{Object.assign(P[i],await preparePhoto(f,'assets/u'))}catch{toast('ما قدرتش نقرا الصورة، جرّب صورة ثانية','err')}idle()}
+  else return;
+  setDirty();renderProducts();
+});
+$('#addProduct').onclick=async()=>{
+  const f=await pickFile($('#fileImg'));if(!f)return;
+  busy('نجهز في الصورة...');
+  try{
+    const ph=await preparePhoto(f,'assets/u');const cat=$('#pFilter').value!=='all'?$('#pFilter').value:'set';
+    const p={id:'p'+uid(),title:'',cat,price:'',...ph};DATA.products.unshift(p);newIds.add(p.id);setDirty();renderProducts();scrollTo({top:0});
+    setTimeout(()=>$('#pList .item input[data-k=title]')?.focus(),50);
+    toast('تمت إضافة الصورة. اكتب اسم القطعة وسعرها','ok');
+  }catch{toast('ما قدرتش نقرا الصورة، جرّب صورة ثانية','err')}
+  idle();
+};
+
+/* ---------- videos ---------- */
+function renderVideos(){
+  const V=DATA.videos;$('#vCount').textContent=V.length;
+  $('#vList').innerHTML=V.length?V.map((v,i)=>`
+  <div class="item vid${newIds.has(v.id)?' new':''}" data-i="${i}">
+    <div class="ph">${v.poster?`<img src="${esc(src(v.poster))}" alt="" loading="lazy">`:`<video src="${esc(src(v.src))}" muted playsinline preload="metadata"></video>`}<span class="num">${i+1}</span><button class="chg" data-a="play">▶ تشغيل</button></div>
+    <div class="f">
+      <label>العنوان<input type="text" data-k="title" value="${esc(v.title)}" placeholder="مثلاً: طقم كامل"></label>
+      <label>وصف قصير<input type="text" data-k="desc" value="${esc(v.desc)}" placeholder="مثلاً: عقد وحلق وخواتم"></label>
+      <label class="check"><input type="checkbox" data-k="hero"${v.hero?' checked':''}> يطلع فوق في الواجهة</label>
+    </div>
+    <div class="acts"><button class="mv" data-a="up">↑</button><button class="mv" data-a="down">↓</button><button class="btn sm line" data-a="rep">تبديل الفيديو</button><span class="sp"></span><button class="btn sm del" data-a="del">حذف</button></div>
+  </div>`).join(''):'<p class="empty">ما فيش فيديوهات.</p>';
+}
+$('#vList').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const i=+e.target.closest('.item').dataset.i;DATA.videos[i][k]=e.target.type==='checkbox'?e.target.checked:e.target.value;setDirty()});
+async function prepareVideo(file){
+  const mb=file.size/1048576;
+  if(mb>45){toast(`الفيديو كبير برشا (${mb.toFixed(0)} ميغا). صغّره لأقل من 20 ميغا وجرّب`,'err');return null}
+  if(mb>12&&!confirm(`حجم الفيديو ${mb.toFixed(0)} ميغا، بيكون ثقيل شوية على النقال. نكمل؟`))return null;
+  busy('نجهز في الفيديو...');
+  try{
+    const ext=(/\.mov$/i.test(file.name)||file.type==='video/quicktime')?'mov':'mp4';
+    const id=uid(),path=`assets/u/${id}.${ext}`;addPending(path,file);
+    const pb=await videoPoster(file);let poster='';
+    if(pb){poster=`assets/u/${id}.jpg`;addPending(poster,pb)}
+    if(ext==='mov')toast('ملاحظة: فيديو MOV ممكن ما يشتغلش على كل الأجهزة. الأفضل MP4','err');
+    return {src:path,poster};
+  }finally{idle()}
+}
+$('#vList').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const it=b.closest('.item'),i=+it.dataset.i,V=DATA.videos,a=b.dataset.a;
+  if(a==='play'){const ph=$('.ph',it);ph.innerHTML=`<video src="${esc(src(V[i].src))}" controls autoplay muted playsinline style="width:100%;height:100%;object-fit:cover"></video>`;return}
+  if(a==='del'){if(!confirm(`نحذف فيديو «${V[i].title||'بدون عنوان'}» من الموقع؟`))return;V.splice(i,1)}
+  else if(a==='up'&&i>0)[V[i-1],V[i]]=[V[i],V[i-1]];
+  else if(a==='down'&&i<V.length-1)[V[i+1],V[i]]=[V[i],V[i+1]];
+  else if(a==='rep'){const f=await pickFile($('#fileVid'));if(!f)return;const r=await prepareVideo(f);if(!r)return;Object.assign(V[i],r)}
+  else return;
+  setDirty();renderVideos();
+});
+$('#addVideo').onclick=async()=>{
+  const f=await pickFile($('#fileVid'));if(!f)return;
+  const r=await prepareVideo(f);if(!r)return;
+  const v={id:'v'+uid(),title:'',desc:'',hero:false,...r};DATA.videos.unshift(v);newIds.add(v.id);setDirty();renderVideos();scrollTo({top:0});
+  setTimeout(()=>$('#vList .item input[data-k=title]')?.focus(),50);
+  toast('تمت إضافة الفيديو. اكتب العنوان','ok');
+};
+
+/* ---------- collections ---------- */
+function renderCols(){
+  $('#cList').innerHTML=DATA.collections.map((c,i)=>`
+  <div class="item" data-i="${i}">
+    <div class="ph" style="aspect-ratio:3/4"><img src="${esc(src(c.image))}" alt=""><button class="chg" data-a="img">تغيير الصورة</button></div>
+    <div class="f"><label>النوع<select data-k="cat">${catOptions(c.cat)}</select></label></div>
+  </div>`).join('');
+}
+$('#cList').addEventListener('input',e=>{if(e.target.dataset.k!=='cat')return;DATA.collections[+e.target.closest('.item').dataset.i].cat=e.target.value;setDirty()});
+$('#cList').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a=img]');if(!b)return;const i=+b.closest('.item').dataset.i;
+  const f=await pickFile($('#fileImg'));if(!f)return;busy('نجهز في الصورة...');
+  try{const ph=await preparePhoto(f,'assets/u');DATA.collections[i].image=ph.thumb;delete pending[ph.image];setDirty();renderCols()}catch{toast('ما قدرتش نقرا الصورة','err')}
+  idle();
+});
+
+/* ---------- contact ---------- */
+const CF=[
+  ['whatsapp','رقم الواتساب','tel','بالصيغة الدولية بدون + ولا أصفار في الأول. مثال: 218946009000'],
+  ['instagram','رابط حساب إنستغرام','url',''],
+  ['instagramDM','رابط رسائل إنستغرام','url','مثال: https://ig.me/m/abualqasim_gold'],
+  ['facebook','رابط صفحة فيسبوك','url',''],
+  ['messenger','رابط ماسنجر','url','مثال: https://m.me/61587569763256'],
+  ['tiktok','رابط تيك توك','url',''],
+  ['snapchat','رابط سناب شات','url',''],
+];
+function renderContact(){
+  $('#cForm').innerHTML=CF.map(([k,l,t,h])=>`<label>${l}<input type="${t==='tel'?'tel':'text'}" dir="ltr" data-k="${k}" value="${esc(DATA.contact[k])}" placeholder="${esc(h)}">${h?`<small>${esc(h)}</small>`:''}</label>`).join('')+'<p style="font-size:13px;color:var(--muted)">لو خليت رابط فاضي، الأيقونة متاعه تختفي من الموقع.</p>';
+}
+$('#cForm').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;let v=e.target.value.trim();if(k==='whatsapp')v=v.replace(/[^\d]/g,'');DATA.contact[k]=v;setDirty()});
+
+/* ---------- publish: one commit with data.json + any new photos/videos ---------- */
+function validate(){
+  const noName=DATA.products.filter(p=>!p.title.trim()).length;
+  if(noName)return `فيه ${noName} قطعة بدون اسم. اكتب الاسم قبل النشر.`;
+  const w=DATA.contact.whatsapp||'';if(w&&(w.startsWith('0')||w.length<11))return 'رقم الواتساب لازم يكون بالصيغة الدولية، مثال: 218946009000';
+  return '';
+}
+$('#publish').onclick=async()=>{
+  const err=validate();if(err)return toast(err,'err');
+  const base=`/repos/${REPO.owner}/${REPO.repo}`;
+  // only upload files that are still used
+  const json=JSON.stringify(DATA,null,1);
+  const used=Object.keys(pending).filter(p=>!pending[p].done&&json.includes('"'+p+'"'));
+  try{
+    busy('نبدا في النشر...');
+    const ref=await gh(`${base}/git/ref/heads/${REPO.branch}`);
+    const head=await gh(`${base}/git/commits/${ref.object.sha}`);
+    const tree=[];
+    for(let n=0;n<used.length;n++){
+      const p=used[n];busy(`نرفع في الملفات (${n+1} من ${used.length})...`);
+      const blob=await gh(`${base}/git/blobs`,{method:'POST',body:JSON.stringify({content:b64FromBuf(await pending[p].blob.arrayBuffer()),encoding:'base64'})});
+      tree.push({path:p,mode:'100644',type:'blob',sha:blob.sha});
+    }
+    tree.push({path:'data.json',mode:'100644',type:'blob',content:json+'\n'});
+    busy('نحفظ في التعديلات...');
+    const t=await gh(`${base}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:head.tree.sha,tree})});
+    const c=await gh(`${base}/git/commits`,{method:'POST',body:JSON.stringify({message:'تحديث من لوحة التحكم',tree:t.sha,parents:[ref.object.sha]})});
+    await gh(`${base}/git/refs/heads/${REPO.branch}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+    used.forEach(p=>pending[p].done=true);ORIGINAL=json;newIds.clear();setDirty(false);
+    idle();toast('تم النشر ✓ التعديلات بتظهر في الموقع خلال دقيقة أو دقيقتين','ok');
+    renderAll();
+  }catch(e){
+    idle();
+    toast(e.status===403||e.status===404?'المفتاح ما عندهش صلاحية الكتابة (Contents: Read and write)':e.status===409||e.status===422?'صار تعارض، حدّث الصفحة وجرّب مرة ثانية':'ما تمش النشر، تأكد من النت وجرّب مرة ثانية ('+e.message+')','err');
+  }
+};
+$('#discard').onclick=()=>{if(!confirm('نرجّعو كل شي زي ما كان آخر مرة نشرت؟'))return;DATA=JSON.parse(ORIGINAL);for(const k in pending)if(!pending[k].done)delete pending[k];newIds.clear();setDirty(false);renderAll()};
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- start ---------- */
+if(token){$('#app').hidden=false;loadData().catch(e=>{toast(e.status===401?'المفتاح انتهى، دخّل مفتاح جديد':'ما قدرتش نحمّل البيانات ('+e.message+')','err');if(e.status===401){localStorage.removeItem('aq_token');token=''}showLogin()})}
+else showLogin();
+</script>
+</body>
+</html>
